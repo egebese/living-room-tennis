@@ -1,0 +1,24 @@
+/node_modules/
+/dist/
+.DS_Store
+*.log
+
+# Local court settings, certificates, and signing material
+/Saved/
+.env
+.env.*
+*.pem
+*.key
+*.cer
+*.csr
+*.p12
+
+# Local production workspace and playtest captures
+/.game-director/
+/AGENTS.md
+/ArtSource/
+/Docs/
+/Evidence/
+/MissionControl/
+/References/
+/Tools/

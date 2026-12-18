@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b1f">
+  <title>Living Room Tennis — TV</title>
+  <link rel="stylesheet" href="./tv.css">
+</head>
+<body>
+  <main id="tv" class="tv" data-phase="off" data-hit="0">
+    <div id="stage" class="tv-stage" aria-hidden="true"></div>
+    <div class="tv-light" aria-hidden="true"></div>
+
+    <header class="tv-bug" aria-label="Score">
+      <p class="tv-bug__mark">LIVING ROOM TENNIS</p>
+      <dl class="tv-bug__rows">
+        <div class="tv-bug__row" data-side="you"><dt>YOU</dt><dd id="you">0</dd></div>
+        <div class="tv-bug__row" data-side="cpu"><dt>RIVAL</dt><dd id="cpu">0</dd></div>
+      </dl>
+      <p class="tv-bug__rally"><span>RALLY</span><b id="rally">0</b><span>BEST</span><b id="best">0</b></p>
+    </header>
+
+    <section id="call" class="tv-call" data-show="0" aria-live="polite">
+      <p id="kicker" class="tv-call__kicker"></p>
+      <h1 id="title" class="tv-call__title"></h1>
+      <p id="sub" class="tv-call__sub"></p>
+    </section>
+
+    <ul class="tv-peers" aria-label="Connected screens">
+      <li id="peer-floor" data-on="0">FLOOR</li>
+      <li id="peer-racket" data-on="0">RACKET</li>
+    </ul>
+
+    <div class="tv-seam" aria-hidden="true"><i id="seam" class="tv-seam__dot"></i></div>
+    <div id="grid" class="tv-grid" aria-hidden="true" hidden></div>
+  </main>
+  <script type="module" src="./tv.js"></script>
+</body>
+</html>

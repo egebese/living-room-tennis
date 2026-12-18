@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#050a1c">
+<meta name="format-detection" content="telephone=no">
+<title>Living Room Tennis · Racket</title>
+<link rel="stylesheet" href="racket.css">
+<script type="module" src="racket.js"></script>
+</head>
+<body data-view="boot" data-mode="motion" data-hit="0">
+
+<header class="top">
+  <div class="brand">
+    <span class="brand-ball" aria-hidden="true"></span>
+    <span class="brand-name">LIVING ROOM TENNIS</span>
+    <span class="brand-role">Racket</span>
+  </div>
+  <div class="conn" id="conn" data-on="0">
+    <span class="conn-dot" aria-hidden="true"></span>
+    <span id="conn-text">Connecting</span>
+  </div>
+</header>
+
+<main>
+
+  <section class="view" id="gate" aria-labelledby="gate-title">
+    <p class="eyebrow">Secure connection</p>
+    <h1 id="gate-title">The racket sensor needs HTTPS</h1>
+    <p class="lead">iPhone only opens its motion sensor to secure pages. Install the game computer’s certificate to unlock the racket; you’ll repeat this when it expires or the address changes.</p>
+    <ol class="steps">
+      <li>
+        <div><strong>Get the certificate</strong><span>Tap “Allow” when Safari asks.</span></div>
+        <a class="btn btn-ghost btn-small" id="gate-cert" aria-disabled="true"><span>Download</span></a>
+      </li>
+      <li><div><strong>Verify, then install</strong><span>Check the SHA-256 below against the host terminal first. Then Settings &gt; Profile Downloaded &gt; Install.</span></div></li>
+      <li><div><strong>Turn on full trust</strong><span>Settings &gt; General &gt; About &gt; Certificate Trust Settings. Turn on only the certificate named in the control panel.</span></div></li>
+      <li><div><strong>Open the secure racket</strong><span id="gate-url">Loading address…</span></div></li>
+    </ol>
+    <div class="print">
+      <p class="label">SHA-256 fingerprint</p>
+      <p class="mono" id="gate-print">…</p>
+      <p class="note">Before installing, make sure this matches the SHA-256 printed in the host terminal and shown under More Details in the profile. If they differ, don’t install it.</p>
+    </div>
+    <div class="alert" id="gate-error" role="status" hidden>
+      <strong>Couldn’t reach the game server</strong>
+      <span>Check that the game computer is on and on the same Wi-Fi network.</span>
+      <button class="btn btn-ghost btn-small" id="gate-retry" type="button"><span>Try again</span></button>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" id="gate-open" aria-disabled="true"><span>Open the secure racket</span></a>
+      <button class="btn btn-ghost" id="gate-touch" type="button"><span>Skip the sensor · play by touch</span></button>
+    </div>
+  </section>
+
+  <section class="view" id="intro" aria-labelledby="intro-title">
+    <p class="eyebrow">Get ready</p>
+    <h1 id="intro-title">Your phone is now your racket</h1>
+    <ul class="safety">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="2.5" width="9" height="12" rx="2.5"/><path d="M12 14.5V16"/><circle cx="12" cy="18.75" r="2.75"/></svg>
+        <div><strong>Put on the wrist strap</strong><span>No strap? Grip the phone firmly with your whole palm.</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5A9.5 9.5 0 0 1 18.5 8"/><path d="M14 6.5 18.5 8 17 12.5"/><circle cx="5" cy="19.5" r="1.25"/></svg>
+        <div><strong>Swing short</strong><span>A short flick of the wrist is enough; don’t fully extend your arm.</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.25"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>
+        <div><strong>Clear your space</strong><span>Stay at least two meters from the TV, lamps and people.</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="10.5" width="8" height="6.5" rx="1.5"/><path d="M9.75 10.5V9a2.25 2.25 0 0 1 4.5 0v1.5"/><path d="M19.5 8.5A8.2 8.2 0 0 0 5.5 6.5"/><path d="M4.5 15.5a8.2 8.2 0 0 0 14 2"/></svg>
+        <div><strong>Lock the rotation</strong><span>Turn on Portrait Orientation Lock in Control Center so the screen stays put mid-swing.</span></div>
+      </li>
+    </ul>
+    <div class="alert" id="intro-alert" role="status" hidden>
+      <strong id="intro-alert-title"></strong>
+      <span id="intro-alert-text"></span>
+    </div>
+    <div class="actions" id="intro-actions">
+      <button class="btn btn-primary" id="intro-go" type="button"><span id="intro-go-label">I’m ready, activate the racket</span></button>
+      <button class="btn btn-ghost" id="intro-touch" type="button"><span>Play with touch controls</span></button>
+      <p class="note" id="intro-note">Safari will ask for motion sensor access: tap “Allow”. The same tap turns on sound and keeps the screen awake; switch off silent mode to hear your shots.</p>
+    </div>
+  </section>
+
+  <section class="view" id="calibrate" aria-labelledby="cal-title">
+    <p class="eyebrow">Calibration · <span id="cal-count">0 / 3</span></p>
+    <h1 id="cal-title">Take three practice swings</h1>
+    <p class="lead" id="cal-lead">Face the TV and swing naturally, just like in a match. These three swings set your power threshold and shot direction.</p>
+    <div class="slots" id="cal-slots" aria-hidden="true">
+      <span class="slot">1</span><span class="slot">2</span><span class="slot">3</span>
+    </div>
+    <div class="gauge" id="cal-gauge" aria-hidden="true">
+      <span class="gauge-track"><span class="gauge-fill" id="cal-fill"></span></span>
+      <span class="gauge-mark"></span>
+    </div>
+    <p class="cal-hint" id="cal-hint" role="status"></p>
+    <div class="actions actions-row">
+      <button class="btn btn-ghost" id="cal-redo" type="button"><span>Start over</span></button>
+      <button class="btn btn-ghost" id="cal-skip" type="button"><span id="cal-skip-label">Use defaults</span></button>
+    </div>
+  </section>
+
+  <section class="view" id="play" aria-label="Match">
+    <div class="status" id="status" data-tone="">
+      <p class="status-head" id="status-head" role="status">Connecting…</p>
+      <p class="status-hint" id="status-hint"></p>
+    </div>
+
+    <div class="score" id="score" data-winner="" aria-label="Score">
+      <div class="score-side" data-side="you"><span class="label">You</span><span class="score-num" id="score-you">0</span></div>
+      <div class="score-mid">
+        <span class="label">Rally</span>
+        <span class="score-rally" id="score-rally">0</span>
+        <span class="score-best">Best <b id="score-best">0</b></span>
+      </div>
+      <div class="score-side" data-side="cpu"><span class="label">Rival</span><span class="score-num" id="score-cpu">0</span></div>
+    </div>
+
+    <div class="court" id="court" role="group" aria-label="Court: the ball travels from the TV onto the floor and into the strike zone">
+      <div class="surface" id="surface" data-ball="0" data-stroke="0">
+        <span class="line-center"></span>
+        <span class="line-net"></span>
+        <span class="line-seam"></span>
+        <span class="zone zone-tv" aria-hidden="true">TV</span>
+        <span class="zone zone-floor" aria-hidden="true">Floor</span>
+        <div class="strike"><span class="strike-cue" aria-hidden="true">HIT</span></div>
+        <span class="rival" id="rival"></span>
+        <span class="ball-shadow" id="ball-shadow"></span>
+        <span class="ball" id="ball"></span>
+        <span class="trail" id="trail"></span>
+        <p class="pad-hint">Swipe or tap<span class="pad-keys"> · keys ← ↑ →</span></p>
+      </div>
+      <span class="meter" aria-hidden="true"><span class="meter-fill" id="meter"></span></span>
+    </div>
+
+    <div class="shot" id="shot" data-tone="" data-has="0">
+      <p class="shot-verdict" id="shot-verdict">No shots yet</p>
+      <div class="shot-stat">
+        <span class="label">Power</span>
+        <span class="bar"><span class="bar-fill" id="shot-power"></span></span>
+        <span class="shot-num" id="shot-num">–</span>
+      </div>
+      <div class="shot-stat">
+        <span class="label">Aim</span>
+        <span class="aim"><span class="aim-dot" id="shot-aim"></span></span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-primary" id="main-btn" type="button" data-hold="0" disabled><span id="main-label">Connecting…</span></button>
+      <button class="btn btn-ghost" id="reset-btn" type="button" data-hold="1" hidden><span>Hold to reset the match</span></button>
+    </div>
+
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Control type">
+        <button id="mode-motion" type="button" aria-pressed="true">Motion</button>
+        <button id="mode-touch" type="button" aria-pressed="false">Touch</button>
+      </div>
+      <button class="chip" id="cal-open" type="button">Calibrate</button>
+      <button class="chip" id="sound-btn" type="button" aria-pressed="false">Unmute</button>
+    </div>
+
+    <p class="foot" id="foot"></p>
+  </section>
+
+</main>
+
+<noscript><p class="alert"><strong>JavaScript is off</strong><span>Turn on JavaScript in Safari’s settings to use the racket.</span></p></noscript>
+
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050916">
+<title>Living Room Tennis — Control Panel</title>
+<link rel="stylesheet" href="./admin.css">
+<script type="module" src="./admin.js"></script>
+</head>
+<body data-offline>
+
+<header class="bar">
+  <div class="brand">
+    <span class="brand__ball" aria-hidden="true"></span>
+    <h1 class="brand__name">Living Room Tennis</h1>
+    <span class="brand__role">Control panel</span>
+  </div>
+  <ul class="keys" aria-label="Keyboard shortcuts">
+    <li><kbd>Space</kbd>Swing</li>
+    <li><kbd>←</kbd><kbd>→</kbd>Aim</li>
+    <li><kbd>P</kbd>Start / pause</li>
+    <li><kbd>G</kbd>Grid</li>
+    <li><kbd>R</kbd>Rotate</li>
+  </ul>
+  <p class="link" id="link" role="status">
+    <span class="link__dot" aria-hidden="true"></span>
+    <span id="link-text">Connecting to server…</span>
+  </p>
+</header>
+
+<main class="desk">
+
+  <div class="col">
+    <section class="card" data-live aria-labelledby="match-title">
+      <header class="card__head">
+        <h2 id="match-title">Match</h2>
+        <span class="chip" id="phase" data-phase="offline">Offline</span>
+      </header>
+
+      <div class="score">
+        <div class="score__side score__side--you" id="side-you">
+          <span class="score__label">You</span>
+          <output class="score__num" id="score-you">0</output>
+          <span class="pips" id="pips-you" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <span class="score__rule">First to<br>7 wins</span>
+        <div class="score__side score__side--cpu" id="side-cpu">
+          <span class="score__label">Rival</span>
+          <output class="score__num" id="score-cpu">0</output>
+          <span class="pips" id="pips-cpu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+      </div>
+
+      <dl class="stats">
+        <div><dt>Rally</dt><dd id="rally">0</dd></div>
+        <div><dt>Best rally</dt><dd id="best">0</dd></div>
+      </dl>
+
+      <div class="transport">
+        <button class="btn btn--primary" id="start" type="button">Start</button>
+        <button class="btn" id="reset" type="button">Reset</button>
+      </div>
+
+      <button class="swing" id="swing" type="button" aria-describedby="swing-note">
+        <span class="swing__label">Swing</span>
+        <span class="swing__aim" id="aim">Cross-court</span>
+        <kbd>Space</kbd>
+      </button>
+      <p class="note" id="swing-note">Swing when the ring lights up. Hold <kbd>←</kbd> or <kbd>→</kbd> to send the ball that way; let go and it returns cross-court.</p>
+    </section>
+
+    <section class="card" aria-labelledby="devices-title">
+      <header class="card__head">
+        <h2 id="devices-title">Devices</h2>
+        <span class="card__aside">On the same network</span>
+      </header>
+      <ul class="devices">
+        <li class="device" data-role="tv">
+          <span class="device__dot" aria-hidden="true"></span>
+          <div class="device__body">
+            <p class="device__name">TV <span>Far court</span></p>
+            <p class="device__state">Not connected</p>
+            <a class="url" target="_blank" rel="noreferrer"></a>
+          </div>
+          <button class="btn btn--quiet" type="button" data-copy="tv" disabled>Copy</button>
+        </li>
+        <li class="device" data-role="floor">
+          <span class="device__dot" aria-hidden="true"></span>
+          <div class="device__body">
+            <p class="device__name">Floor <span>Projection</span></p>
+            <p class="device__state">Not connected</p>
+            <a class="url" target="_blank" rel="noreferrer"></a>
+          </div>
+          <button class="btn btn--quiet" type="button" data-copy="floor" disabled>Copy</button>
+        </li>
+        <li class="device" data-role="racket">
+          <span class="device__dot" aria-hidden="true"></span>
+          <div class="device__body">
+            <p class="device__name">Racket <span>iPhone</span></p>
+            <p class="device__state">Not connected</p>
+            <a class="url" target="_blank" rel="noreferrer"></a>
+          </div>
+          <button class="btn btn--quiet" type="button" data-copy="racket" disabled>Copy</button>
+        </li>
+        <li class="device" data-role="admin">
+          <span class="device__dot" aria-hidden="true"></span>
+          <div class="device__body">
+            <p class="device__name">Control panel <span>Here</span></p>
+            <p class="device__state">Not connected</p>
+            <a class="url" target="_blank" rel="noreferrer"></a>
+          </div>
+          <button class="btn btn--quiet" type="button" data-copy="admin" disabled>Copy</button>
+        </li>
+      </ul>
+      <p class="note" id="info-note">Open the TV and floor addresses on their own screens, then go full screen.</p>
+    </section>
+  </div>
+
+  <div class="col col--stage">
+    <section class="card" data-live aria-labelledby="stage-title">
+      <header class="card__head">
+        <h2 id="stage-title">Floor calibration</h2>
+        <div class="toolbar">
+          <div class="seg" id="rotation" role="group" aria-label="Rotate the image">
+            <button type="button" data-rotation="0" aria-pressed="true">0°</button>
+            <button type="button" data-rotation="90" aria-pressed="false">90°</button>
+            <button type="button" data-rotation="180" aria-pressed="false">180°</button>
+            <button type="button" data-rotation="270" aria-pressed="false">270°</button>
+          </div>
+          <button class="switch" id="grid" type="button" role="switch" aria-checked="false">
+            <span class="switch__track" aria-hidden="true"></span>Grid
+          </button>
+          <button class="btn btn--quiet" id="reset-corners" type="button">Reset corners</button>
+        </div>
+      </header>
+
+      <div class="stage">
+        <span class="stage__tag">Floor display · live preview</span>
+        <div class="stage__screen" id="screen">
+          <canvas id="preview" aria-hidden="true"></canvas>
+          <button class="handle" type="button" data-corner="0" aria-label="Corner 1, top left">1</button>
+          <button class="handle" type="button" data-corner="1" aria-label="Corner 2, top right">2</button>
+          <button class="handle" type="button" data-corner="2" aria-label="Corner 3, bottom right">3</button>
+          <button class="handle" type="button" data-corner="3" aria-label="Corner 4, bottom left">4</button>
+        </div>
+      </div>
+
+      <footer class="stage__foot">
+        <p class="note">Drag the numbered corners onto the corners of the play area on the floor. Arrow keys nudge; hold <kbd>Shift</kbd> for bigger steps. The match pauses while the grid is on, and the floor shows numbered corners, the TV direction and a test ball.</p>
+        <p class="readout" id="readout" aria-label="Corner positions"></p>
+      </footer>
+    </section>
+
+    <section class="card" data-live aria-labelledby="tune-title">
+      <header class="card__head">
+        <h2 id="tune-title">Fine tuning</h2>
+        <span class="card__aside">Applied instantly, saved on the server</span>
+      </header>
+      <div class="tunes">
+        <div class="tune" data-key="size" data-format="times">
+          <div class="tune__top">
+            <label for="tune-size">Ball size</label>
+            <button class="tune__reset" type="button">Reset</button>
+            <output for="tune-size"></output>
+          </div>
+          <input type="range" id="tune-size" min="0.5" max="2" step="0.05" value="1">
+          <p class="tune__hint">Diameter of the ball on the floor.</p>
+        </div>
+        <div class="tune" data-key="offset" data-format="signed">
+          <div class="tune__top">
+            <label for="tune-offset">TV exit offset</label>
+            <button class="tune__reset" type="button">Reset</button>
+            <output for="tune-offset"></output>
+          </div>
+          <input type="range" id="tune-offset" min="-0.3" max="0.3" step="0.01" value="0">
+          <p class="tune__hint">Line it up if the ball jumps sideways as it passes from TV to floor. Positive pushes right.</p>
+        </div>
+        <div class="tune" data-key="speed" data-format="times">
+          <div class="tune__top">
+            <label for="tune-speed">Game speed</label>
+            <button class="tune__reset" type="button">Reset</button>
+            <output for="tune-speed"></output>
+          </div>
+          <input type="range" id="tune-speed" min="0.65" max="1.35" step="0.01" value="1">
+          <p class="tune__hint">How fast the ball flies.</p>
+        </div>
+        <div class="tune" data-key="tvDelay" data-format="ms">
+          <div class="tune__top">
+            <label for="tune-tvDelay">TV delay</label>
+            <button class="tune__reset" type="button">Reset</button>
+            <output for="tune-tvDelay"></output>
+          </div>
+          <input type="range" id="tune-tvDelay" min="-300" max="300" step="1" value="0">
+          <p class="tune__hint">Positive values delay the TV picture.</p>
+        </div>
+        <div class="tune" data-key="floorDelay" data-format="ms">
+          <div class="tune__top">
+            <label for="tune-floorDelay">Floor delay</label>
+            <button class="tune__reset" type="button">Reset</button>
+            <output for="tune-floorDelay"></output>
+          </div>
+          <input type="range" id="tune-floorDelay" min="-300" max="300" step="1" value="0">
+          <p class="tune__hint">Positive values delay the floor picture.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="col">
+    <section class="card" aria-labelledby="guide-title">
+      <header class="card__head">
+        <h2 id="guide-title">iPhone racket</h2>
+        <span class="card__aside">One-time setup</span>
+      </header>
+      <p class="guide__lead">The iPhone’s motion sensors only work on secure (HTTPS) pages. Install this computer’s local certificate on the phone once, then open the racket.</p>
+
+      <ol class="steps">
+        <li>
+          <h3>Join the same network</h3>
+          <p>Put the iPhone on the Wi‑Fi of the network this computer is on; the computer itself can use Wi‑Fi or Ethernet. Cellular data and guest networks won’t reach it.</p>
+        </li>
+        <li>
+          <h3>Download the certificate</h3>
+          <div class="qr">
+            <img src="./qr/cert" alt="QR code for the certificate download address" width="116" height="116">
+            <div>
+              <p>Scan with the Camera and open the link in <strong>Safari</strong>. When asked about downloading a profile, tap <strong>Allow</strong>.</p>
+              <a class="url" id="cert-url" target="_blank" rel="noreferrer"></a>
+            </div>
+          </div>
+        </li>
+        <li>
+          <h3>Verify, then install the profile</h3>
+          <p>Open <span class="path">Settings › Profile Downloaded</span> and tap <strong>More Details</strong>, then the certificate. Its SHA‑256 fingerprint must match the one printed in the terminal on the computer running the game. Only then tap <strong>Install</strong>, enter your passcode and confirm with <strong>Install</strong>. If the row is missing, look under <span class="path">Settings › General › VPN &amp; Device Management</span>.</p>
+        </li>
+        <li>
+          <h3>Trust the certificate</h3>
+          <p>Once the fingerprint has matched, go to <span class="path">Settings › General › About › Certificate Trust Settings</span>, turn on <strong id="cert-name">the certificate you installed</strong> and tap <strong>Continue</strong>. Skip this and the racket page warns “This Connection Is Not Private”.</p>
+        </li>
+        <li>
+          <h3>Open the racket</h3>
+          <div class="qr">
+            <img src="./qr/racket" alt="QR code for the racket page’s HTTPS address" width="116" height="116">
+            <div>
+              <p>Scan with the Camera. Follow the prompts once the page opens; if it asks for motion access, tap <strong>Allow</strong>.</p>
+              <a class="url" id="racket-url" target="_blank" rel="noreferrer"></a>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="fingerprint">
+        <div class="fingerprint__head">
+          <span>Certificate fingerprint · SHA‑256</span>
+          <button class="btn btn--quiet" type="button" data-copy="fingerprint" disabled>Copy</button>
+        </div>
+        <code id="fingerprint">—</code>
+        <p class="note">The host terminal prints this same value after <span class="path">Verify SHA-256 before trusting</span>. Check that the terminal, this panel and <span class="path">More Details</span> on the iPhone all agree before you install or trust the certificate; if a single character differs, stop and remove the profile. The certificate is tied to the host’s network address; if the address changes (for example, switching between Wi‑Fi and Ethernet) or the certificate is renewed, repeat steps 2–4.</p>
+      </div>
+    </section>
+  </aside>
+
+</main>
+</body>
+</html>
